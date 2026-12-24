@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2011 - 2025, Zingaya, Inc. All rights reserved.
+ * Copyright (c) 2011 - 2026, Voximplant, Inc. All rights reserved.
  */
 
 package com.voximplant.demos.sdk.core.ui
@@ -31,7 +31,8 @@ fun LocalVideoRenderer(
     configuration: Int,
     content: @Composable () -> Unit,
     onSwitchCameraClick: () -> Unit,
-    ) {
+    onVideoEffectsClick: (() -> Unit)? = null,
+) {
     var heightLocalVideoLayout = 160
     var widthLocalVideoLayout = 128
 
@@ -56,19 +57,32 @@ fun LocalVideoRenderer(
             .width(widthLocalVideoLayout.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.BottomEnd
-        ) {
+        Box(modifier = Modifier.fillMaxSize()) {
             content()
+            if (onVideoEffectsClick != null) {
+                IconButton(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .size(40.dp),
+                    onClick = onVideoEffectsClick,
+                ) {
+                    Icon(
+                        painter = painterResource(Icons.Blur),
+                        contentDescription = null,
+                        tint = Color.White,
+                    )
+                }
+            }
             IconButton(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(40.dp),
                 onClick = onSwitchCameraClick,
             ) {
                 Icon(
                     painter = painterResource(Icons.Switch),
                     contentDescription = null,
-                    tint = Color.White
+                    tint = Color.White,
                 )
             }
         }

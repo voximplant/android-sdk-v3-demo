@@ -37,6 +37,7 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:resources"))
     implementation(project(":core:ui"))
+    implementation(project(":core:video-effects"))
 
     implementation(platform(libs.voximplant.sdk.bom))
     implementation(libs.voximplant.sdk.render.compose)

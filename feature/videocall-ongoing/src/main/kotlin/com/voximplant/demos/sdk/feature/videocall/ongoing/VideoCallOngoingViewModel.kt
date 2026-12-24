@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2011 - 2024, Zingaya, Inc. All rights reserved.
+ * Copyright (c) 2011 - 2026, Voximplant, Inc. All rights reserved.
  */
 
 package com.voximplant.demos.sdk.feature.videocall.ongoing
@@ -18,6 +18,7 @@ import com.voximplant.demos.sdk.core.model.data.Call
 import com.voximplant.demos.sdk.core.model.data.CallState
 import com.voximplant.demos.sdk.core.model.data.LoginError
 import com.voximplant.demos.sdk.core.model.data.LoginState
+import com.voximplant.demos.sdk.core.video.effects.VideoEffectsController
 import com.voximplant.demos.sdk.feature.videocall.ongoing.navigation.OngoingVideoCallArgs
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.cancel
@@ -27,7 +28,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -39,6 +39,7 @@ class VideoCallOngoingViewModel @Inject constructor(
     getLoginState: GetLoginStateUseCase,
     private val audioDeviceRepository: AudioDeviceRepository,
     private val videoCallRepository: VideoCallRepository,
+    private val videoEffectsController: VideoEffectsController,
 ) : ViewModel() {
     private val ongoingVideoCallArgs: OngoingVideoCallArgs = OngoingVideoCallArgs(savedStateHandle)
     private val displayName = ongoingVideoCallArgs.displayName
@@ -70,7 +71,26 @@ class VideoCallOngoingViewModel @Inject constructor(
         )
     )
 
+    val videoEffectsSupported: Boolean
+        get() = videoEffectsController.isSupported
+
     init {
+        viewModelScope.launch {
+            videoCallRepository.localVideoStream.collect { stream ->
+                if (stream == null) {
+                    videoEffectsController.unbindCurrent()
+                } else {
+                    videoEffectsController.bind(stream)
+                }
+            }
+        }
+        viewModelScope.launch {
+            videoCallRepository.callFlow.collect { call ->
+                if (call?.state is CallState.Disconnected || call?.state is CallState.Failed) {
+                    videoEffectsController.reset()
+                }
+            }
+        }
         viewModelScope.launch {
             if (videoCallRepository.callFlow.firstOrNull()?.state !in listOf(CallState.Created, CallState.Reconnecting)) return@launch
 

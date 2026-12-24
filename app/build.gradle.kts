@@ -62,6 +62,7 @@ dependencies {
     implementation(project(":feature:videocall"))
     implementation(project(":feature:videocall-incoming"))
     implementation(project(":feature:videocall-ongoing"))
+    implementation(project(":core:video-effects"))
 
     implementation(project(":core:data"))
     implementation(project(":core:designsystem"))

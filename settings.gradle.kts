@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2011 - 2023, Zingaya, Inc. All rights reserved.
+ * Copyright (c) 2011 - 2026, Voximplant, Inc. All rights reserved.
  */
 
 pluginManagement {
@@ -40,6 +40,7 @@ include(":core:permissions")
 include(":core:push")
 include(":core:resources")
 include(":core:ui")
+include(":core:video-effects")
 include(":core:video-manager")
 
 include(":feature:catalog")
