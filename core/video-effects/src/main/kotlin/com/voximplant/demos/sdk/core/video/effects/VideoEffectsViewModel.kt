@@ -5,7 +5,6 @@
 package com.voximplant.demos.sdk.core.video.effects
 
 import android.net.Uri
-import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.voximplant.demos.sdk.core.video.effects.model.BlurLevel
@@ -45,7 +44,7 @@ class VideoEffectsViewModel @Inject constructor(
     }
 
     fun selectCustomReplacement(uri: Uri) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+        if (!isSupported) {
             return
         }
         viewModelScope.launch {

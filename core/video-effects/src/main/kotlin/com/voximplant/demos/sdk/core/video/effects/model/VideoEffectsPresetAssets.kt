@@ -4,26 +4,6 @@
 
 package com.voximplant.demos.sdk.core.video.effects.model
 
-import android.graphics.Bitmap
-
-enum class VideoEffectTab {
-    Off,
-    Blur,
-    Replacement,
-}
-
-enum class BlurLevel {
-    Low,
-    Medium,
-    High,
-}
-
-sealed interface ReplacementChoice {
-    data class Preset(val assetPath: String) : ReplacementChoice
-
-    data class Custom(val bitmap: Bitmap) : ReplacementChoice
-}
-
 object VideoEffectsPresetAssets {
     private const val DIRECTORY = "video_effects"
     private const val DEFAULT_FILE = "vox-bg-1.jpg"
