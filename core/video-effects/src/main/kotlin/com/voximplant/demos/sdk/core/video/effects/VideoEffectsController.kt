@@ -10,6 +10,7 @@ import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import com.voximplant.android.sdk.calls.LocalVideoStream
 import com.voximplant.android.sdk.calls.video.CameraVideoSource
@@ -44,6 +45,7 @@ class VideoEffectsController @Inject constructor(
     private val appContext = context.applicationContext
 
     val isSupported: Boolean
+        @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.P)
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
 
     private val _selectedBlurLevel = MutableStateFlow(BlurLevel.Low)

@@ -99,6 +99,7 @@ private fun LocalVideoRendererPreview() {
             modifier = Modifier,
             configuration = LocalConfiguration.current.orientation,
             onSwitchCameraClick = {},
+            onVideoEffectsClick = {},
             content = {}
         )
     }

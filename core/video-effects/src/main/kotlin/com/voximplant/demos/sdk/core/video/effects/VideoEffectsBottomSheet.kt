@@ -345,8 +345,8 @@ private fun decodeAssetThumbnail(context: Context, assetPath: String): Bitmap? {
 
 private fun thumbnailSampleSize(width: Int, height: Int, maxSize: Int): Int {
     var sampleSize = 1
-    var halfWidth = width / 2
-    var halfHeight = height / 2
+    val halfWidth = width / 2
+    val halfHeight = height / 2
     while (halfWidth / sampleSize >= maxSize && halfHeight / sampleSize >= maxSize) {
         sampleSize *= 2
     }
