@@ -127,6 +127,13 @@ fun VideoCallOngoingRoute(
         }
     }
 
+    LaunchedEffect(inPipMode) {
+        if (inPipMode) {
+            showAudioDevices = false
+            showVideoEffects = false
+        }
+    }
+
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
@@ -216,7 +223,7 @@ fun VideoCallOngoingRoute(
         )
     }
 
-    if (showAudioDevices) {
+    if (showAudioDevices && !inPipMode) {
         AudioDevicesDialog(
             audioDevices = videoCallOngoingUiState.audioDevices,
             selectedAudioDevice = videoCallOngoingUiState.audioDevice,
@@ -230,7 +237,7 @@ fun VideoCallOngoingRoute(
         )
     }
 
-    if (showVideoEffects && viewModel.videoEffectsSupported) {
+    if (showVideoEffects && !inPipMode && viewModel.videoEffectsSupported) {
         VideoEffectsBottomSheet(onDismiss = { showVideoEffects = false })
     }
 

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -151,12 +152,12 @@ private fun VideoEffectsSheetContent(
                 .height(220.dp)
                 .padding(horizontal = 24.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color.Black),
+                .background(Color.DarkGray),
             contentAlignment = Alignment.Center,
         ) {
             if (previewStream != null) {
                 VideoRenderer(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.wrapContentSize(),
                     videoStream = previewStream,
                     renderScaleType = RenderScaleType.Fit,
                 )
