@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2011 - 2024, Zingaya, Inc. All rights reserved.
+ * Copyright (c) 2011 - 2026, Voximplant, Inc. All rights reserved.
  */
 
 package com.voximplant.demos.sdk.core.designsystem.icon
@@ -9,6 +9,7 @@ import com.voximplant.demos.sdk.core.designsystem.R
 object Icons {
     val ArrowBack = R.drawable.ic_arrow_left
     val AudioOff = R.drawable.ic_audio_off
+    val Blur = R.drawable.ic_blur
     val Bluetooth = R.drawable.ic_bluetooth
     val Camera = R.drawable.ic_camera
     val CameraOff = R.drawable.ic_camera_off

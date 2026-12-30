@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2011 - 2026, Voximplant, Inc. All rights reserved.
+  -->
+<resources>
+    <string name="video_effects">Video effects</string>
+    <string name="video_effects_off">Off</string>
+    <string name="video_effects_blur">Blur</string>
+    <string name="video_effects_background">Background</string>
+    <string name="video_effects_blur_low">Low</string>
+    <string name="video_effects_blur_medium">Medium</string>
+    <string name="video_effects_blur_high">High</string>
+    <string name="video_effects_choose_photo">Choose photo</string>
+    <string name="video_effects_apply">Apply</string>
+    <string name="video_effects_cancel">Cancel</string>
+</resources>

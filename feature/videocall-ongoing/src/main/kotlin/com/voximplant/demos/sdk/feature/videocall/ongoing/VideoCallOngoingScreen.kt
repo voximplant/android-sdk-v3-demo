@@ -88,6 +88,7 @@ import com.voximplant.demos.sdk.core.ui.AudioDevicesDialog
 import com.voximplant.demos.sdk.core.ui.CallFailedDialog
 import com.voximplant.demos.sdk.core.ui.LocalVideoRenderer
 import com.voximplant.demos.sdk.core.ui.VideoCallControlPanel
+import com.voximplant.demos.sdk.core.video.effects.VideoEffectsBottomSheet
 import kotlinx.coroutines.launch
 
 @Composable
@@ -100,6 +101,7 @@ fun VideoCallOngoingRoute(
     var videoCallFailedDescription: String? by rememberSaveable { mutableStateOf(null) }
 
     var showAudioDevices by rememberSaveable { mutableStateOf(false) }
+    var showVideoEffects by rememberSaveable { mutableStateOf(false) }
 
     var onResumeCameraEnabled by rememberSaveable { mutableStateOf(false) }
     val inPipMode = rememberIsInPipMode()
@@ -122,6 +124,13 @@ fun VideoCallOngoingRoute(
             if (inPipMode && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 context.findActivity().moveTaskToBack(true)
             }
+        }
+    }
+
+    LaunchedEffect(inPipMode) {
+        if (inPipMode) {
+            showAudioDevices = false
+            showVideoEffects = false
         }
     }
 
@@ -214,7 +223,7 @@ fun VideoCallOngoingRoute(
         )
     }
 
-    if (showAudioDevices) {
+    if (showAudioDevices && !inPipMode) {
         AudioDevicesDialog(
             audioDevices = videoCallOngoingUiState.audioDevices,
             selectedAudioDevice = videoCallOngoingUiState.audioDevice,
@@ -228,6 +237,10 @@ fun VideoCallOngoingRoute(
         )
     }
 
+    if (showVideoEffects && !inPipMode && viewModel.videoEffectsSupported) {
+        VideoEffectsBottomSheet(onDismiss = { showVideoEffects = false })
+    }
+
     if (!inPipMode) {
         Scaffold(
             contentWindowInsets = WindowInsets(0.dp),
@@ -239,6 +252,11 @@ fun VideoCallOngoingRoute(
                 cameraEnabled = videoCallOngoingUiState.cameraEnabled,
                 localConfiguration = configuration,
                 onSwitchCameraClick = viewModel::switchCamera,
+                onVideoEffectsClick = if (viewModel.videoEffectsSupported) {
+                    { showVideoEffects = true }
+                } else {
+                    null
+                },
                 onHangUpClick = viewModel::hangUpCall,
                 onMicrophoneClick = viewModel::toggleMute,
                 onCameraClick = viewModel::toggleCameraEnabled,
@@ -260,6 +278,7 @@ fun VideoCallOngoingScreen(
     cameraEnabled: Boolean,
     localConfiguration: Configuration,
     onSwitchCameraClick: () -> Unit,
+    onVideoEffectsClick: (() -> Unit)? = null,
     onHangUpClick: () -> Unit,
     onMicrophoneClick: () -> Unit,
     onCameraClick: () -> Unit,
@@ -293,6 +312,7 @@ fun VideoCallOngoingScreen(
                             modifier = Modifier.padding(8.dp),
                             configuration = localConfiguration.orientation,
                             onSwitchCameraClick = onSwitchCameraClick,
+                            onVideoEffectsClick = onVideoEffectsClick,
                             content = {
                                 VideoRenderer(
                                     modifier = Modifier.fillMaxSize(),

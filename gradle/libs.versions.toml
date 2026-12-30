@@ -21,7 +21,7 @@ kotlinxCoroutines = "1.11.0"
 ksp = "2.3.11"
 protobuf = "4.36.1"
 protobufPlugin = "0.10.0"
-voximplantSdk = "3.2.0"
+voximplantSdk = "3.5.1"
 
 [libraries]
 accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanist" }
@@ -57,6 +57,7 @@ voximplant-sdk-bom = { group = "com.voximplant", name = "android-sdk-bom", versi
 voximplant-sdk-calls = { group = "com.voximplant", name = "android-sdk-calls" }
 voximplant-sdk-core = { group = "com.voximplant", name = "android-sdk-core" }
 voximplant-sdk-render-compose = { group = "com.voximplant", name = "android-sdk-renderer-compose" }
+voximplant-sdk-video-effects = { group = "com.voximplant", name = "android-sdk-video-effects" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "androidGradlePlugin" }
